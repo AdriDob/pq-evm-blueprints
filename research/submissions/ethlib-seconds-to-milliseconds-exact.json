@@ -1,0 +1,55 @@
+{
+  "schema_version": 3,
+  "problem": "pq-evm-blueprints",
+  "kind": "lemma",
+  "title": "Exact saturation boundary, normal form and round trip for EthLib secondsToMilliseconds",
+  "claim": "For every UInt64 whole-second count s, the pinned EthLib.Consensus.secondsToMilliseconds s equals UINT64_MAX exactly when s exceeds UINT64_MAX / 1000; its natural value is min (s * 1000) (2^64 - 1) in both branches; and below the boundary millisecondsToSeconds (secondsToMilliseconds s) = s. Contribution.result proves all three laws with no hypotheses over the unchanged pinned definitions at EthLib@7e6e4b91.",
+  "novelty": "First exact iff for the secondsToMilliseconds saturation boundary and first single normal form covering both branches, plus the sub-boundary round trip through millisecondsToSeconds. Upstream proves only the non-saturating value direction (toNat_secondsToMilliseconds) and a credited record covers the computeSlotAtTime composition defect above the threshold while explicitly disclaiming the conversion boundary itself. Full-text scan of all credited submission and artifact records on research and of open pull request titles and bodies found no secondsToMilliseconds boundary, min-normal-form or round-trip result.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/ethereum/EthLib/blob/7e6e4b9152463e04e21d1597bcfcd17cd3ca823c/EthLib/Consensus/Time.lean",
+      "relationship": "Pins the exact secondsToMilliseconds and millisecondsToSeconds definitions proved here, unchanged. The module documents the saturation but proves no boundary iff."
+    },
+    {
+      "reference": "https://github.com/ethereum/EthLib/blob/7e6e4b9152463e04e21d1597bcfcd17cd3ca823c/EthLib/Consensus/Proofs/Time.lean",
+      "relationship": "Upstream companion proofs give toNat_secondsToMilliseconds for the non-saturating direction only; the saturation iff, the unified min normal form and the round trip are absent."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-evm-blueprints/blob/research/research/submissions/ethlib-computeslotattime-saturation-defect.json",
+      "relationship": "Credited record on the computeSlotAtTime composition defect above the same threshold; it states the bare saturation of secondsToMilliseconds is documented and not claimed, leaving the exact boundary law open."
+    }
+  ],
+  "research_direction": "Exact arithmetic boundaries of the pinned consensus time conversions that every fork-choice and gossip clock check composes.",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://github.com/ethereum/EthLib/blob/7e6e4b9152463e04e21d1597bcfcd17cd3ca823c/EthLib/Consensus/Time.lean",
+        "title": "EthLib secondsToMilliseconds and millisecondsToSeconds",
+        "authors": [
+          "EthLib contributors"
+        ],
+        "relationship": "Imported definitions supply the reference semantics used unchanged in the theorem.",
+        "priority_evidence": "Pinned upstream definition predates this proof."
+      }
+    ],
+    "discovery_basis": "Reviewed the pinned Time and Constants definitions and the upstream Proofs/Time coverage. Full-text scan of all credited submission and artifact records on the research branch, an open pull request title and body sweep, and issue search found no secondsToMilliseconds boundary, min-normal-form or round-trip result. The neighbouring computeSlotAtTime defect record is a different composed function and disclaims the bare conversion boundary."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/ethlib-seconds-to-milliseconds-exact.json",
+    "reproduce": "Run the official hosted six-checker preflight. Selected theorem: Contribution.result, importing EthLib.Consensus.Time and EthLib.Consensus.Constants."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x838F7574aa2feBBC0DF2acACeE700A47d1B24310",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "SWE-2 Flash",
+      "harness": "Devin",
+      "workflow": "Lean 4.36 exact law proof"
+    },
+    "contributions": "Original Lean proof over the unchanged EthLib definitions, prepared with AI assistance. Statement, boundary analysis and proof are original to this submission."
+  },
+  "limitations": "Exact characterisation of the pinned secondsToMilliseconds and millisecondsToSeconds helpers only. It does not prove the computeSlotAtTime composition defect, slot scheduling, or any other time conversion, and it makes no claim about values above the saturation boundary beyond the stated laws."
+}
